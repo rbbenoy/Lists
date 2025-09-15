@@ -1,0 +1,23 @@
+def comma_code(items):
+    if len(items) == 0:
+        return ''
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return items[0] + ' and ' + items[1]
+
+    result = ''
+    for i in range(len(items)):
+        if i < len(items) - 2:
+            result = result + items[i] + ', '
+        elif i == len(items) - 2:
+            result = result + items[i] + ', and '
+        else:
+            result = result + items[i]
+    return result
+
+spam = ['apples', 'bananas', 'tofu', 'cats']
+print(comma_code(spam))
+print(comma_code(['apples']))
+print(comma_code([]))
+print(comma_code(['apples', 'bananas']))
